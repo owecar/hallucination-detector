@@ -8,14 +8,21 @@ import java.util.Locale;
 import java.util.Map;
 
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 
 import com.example.hallucinationdetector.llm.LLMClient;
+import com.example.hallucinationdetector.factcheck.FactChecker;
 import com.example.hallucinationdetector.verification.WikipediaClient.Passage;
 
 @Service
 public class ClaimVerifier {
     private final WikipediaClient wikipedia;
     private final LLMClient llm;
+    private final FactChecker factChecker = new FactChecker();
+
+    // Local opt-in while the Java checker is being evaluated against live evidence.
+    @Value("${app.verification.engine:${VERIFICATION_ENGINE:gemini}}")
+    private String engine = "gemini";
 
     public ClaimVerifier(WikipediaClient wikipedia, LLMClient llm) {
         this.wikipedia = wikipedia;
@@ -121,6 +128,16 @@ public class ClaimVerifier {
     }
 
     private VerifiedClaim checkAgainstPassage(String question, String claim, Passage passage) {
+        if ("java".equalsIgnoreCase(engine)) {
+            var result = factChecker.verifyClaim(claim, List.of(passage.getText()));
+            String label = switch (result.label()) {
+                case FactChecker.SUPPORTED -> "Supported";
+                case FactChecker.CONTRADICTED -> "Contradicted";
+                default -> "Insufficient evidence";
+            };
+            return new VerifiedClaim(claim, label, passage.getUrl(),
+                    "Java fact check: " + result.explanation + " Evidence: " + result.bestSource, 0.0);
+        }
         String prompt = """
                 Judge the claim using only the evidence below.
                 Use the original question only to clarify what the claim refers to.

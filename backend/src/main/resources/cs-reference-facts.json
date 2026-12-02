@@ -1,0 +1,186 @@
+[
+  {
+    "subject": "IPv4 address",
+    "property": "address length",
+    "value": "32 bits",
+    "exclusive": true,
+    "source": "https://www.rfc-editor.org/rfc/rfc791",
+    "evidenceSummary": "RFC 791 defines 32-bit source and destination address fields."
+  },
+  {
+    "subject": "IPv6 address",
+    "property": "address length",
+    "value": "128 bits",
+    "exclusive": true,
+    "source": "https://www.rfc-editor.org/rfc/rfc8200.html",
+    "evidenceSummary": "RFC 8200 describes the increase in IP address size to 128 bits."
+  },
+  {
+    "subject": "stack",
+    "property": "removal order",
+    "value": "LIFO",
+    "exclusive": true,
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Deque.html",
+    "evidenceSummary": "The Deque documentation describes stacks as last-in-first-out collections."
+  },
+  {
+    "subject": "queue",
+    "property": "removal order",
+    "value": "FIFO",
+    "exclusive": true,
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Deque.html",
+    "evidenceSummary": "The Deque documentation describes ordinary queue use as first-in-first-out."
+  },
+  {
+    "subject": "binary search",
+    "property": "requires sorted input",
+    "value": "true",
+    "exclusive": true,
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(byte%5B%5D,byte)",
+    "evidenceSummary": "The binarySearch documentation requires sorted input; otherwise results are undefined."
+  },
+  {
+    "subject": "Python",
+    "property": "creator",
+    "value": "Guido van Rossum",
+    "exclusive": false,
+    "source": "https://docs.python.org/3/license.html#history-of-the-software",
+    "evidenceSummary": "Python's history names Guido van Rossum as its creator and acknowledges other contributors."
+  },
+  {
+    "subject": "Python",
+    "property": "first release year",
+    "value": "1991",
+    "exclusive": true,
+    "source": "https://docs.python.org/3.11/faq/general.html#why-was-python-created-in-the-first-place",
+    "evidenceSummary": "Guido van Rossum's account describes publishing Python to USENET in February 1991, distinct from starting development."
+  },
+  {
+    "subject": "Python",
+    "property": "object oriented language",
+    "value": "true",
+    "exclusive": true,
+    "source": "https://docs.python.org/3/faq/general.html#what-is-python",
+    "evidenceSummary": "The Python FAQ describes Python as object-oriented and also supporting other paradigms."
+  },
+  {
+    "subject": "Java",
+    "property": "object oriented language",
+    "value": "true",
+    "exclusive": true,
+    "source": "https://docs.oracle.com/javase/tutorial/java/concepts/",
+    "evidenceSummary": "Oracle's Java tutorial explains Java's object-oriented programming concepts."
+  },
+  {
+    "subject": "AND",
+    "property": "is a",
+    "value": "basic boolean operator",
+    "exclusive": false,
+    "source": "https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not",
+    "evidenceSummary": "Python documentation lists and, or, and not as the three Boolean operations. The reference records membership, not an exhaustive classification of every logical operator."
+  },
+  {
+    "subject": "AND",
+    "property": "is a",
+    "value": "boolean operator",
+    "exclusive": false,
+    "source": "https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not",
+    "evidenceSummary": "Python documentation lists and, or, and not as the three Boolean operations. The reference records membership, not an exhaustive classification of every logical operator."
+  },
+  {
+    "subject": "AND",
+    "property": "is a",
+    "value": "logical operator",
+    "exclusive": false,
+    "source": "https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not",
+    "evidenceSummary": "Python documentation lists and, or, and not as the three Boolean operations. The reference records membership, not an exhaustive classification of every logical operator."
+  },
+  {
+    "subject": "OR",
+    "property": "is a",
+    "value": "basic boolean operator",
+    "exclusive": false,
+    "source": "https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not",
+    "evidenceSummary": "Python documentation lists and, or, and not as the three Boolean operations. The reference records membership, not an exhaustive classification of every logical operator."
+  },
+  {
+    "subject": "OR",
+    "property": "is a",
+    "value": "boolean operator",
+    "exclusive": false,
+    "source": "https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not",
+    "evidenceSummary": "Python documentation lists and, or, and not as the three Boolean operations. The reference records membership, not an exhaustive classification of every logical operator."
+  },
+  {
+    "subject": "OR",
+    "property": "is a",
+    "value": "logical operator",
+    "exclusive": false,
+    "source": "https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not",
+    "evidenceSummary": "Python documentation lists and, or, and not as the three Boolean operations. The reference records membership, not an exhaustive classification of every logical operator."
+  },
+  {
+    "subject": "NOT",
+    "property": "is a",
+    "value": "basic boolean operator",
+    "exclusive": false,
+    "source": "https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not",
+    "evidenceSummary": "Python documentation lists and, or, and not as the three Boolean operations. The reference records membership, not an exhaustive classification of every logical operator."
+  },
+  {
+    "subject": "NOT",
+    "property": "is a",
+    "value": "boolean operator",
+    "exclusive": false,
+    "source": "https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not",
+    "evidenceSummary": "Python documentation lists and, or, and not as the three Boolean operations. The reference records membership, not an exhaustive classification of every logical operator."
+  },
+  {
+    "subject": "NOT",
+    "property": "is a",
+    "value": "logical operator",
+    "exclusive": false,
+    "source": "https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not",
+    "evidenceSummary": "Python documentation lists and, or, and not as the three Boolean operations. The reference records membership, not an exhaustive classification of every logical operator."
+  },
+  {
+    "subject": "Python",
+    "property": "is a",
+    "value": "programming language",
+    "exclusive": false,
+    "source": "https://docs.python.org/3/faq/general.html#what-is-python",
+    "evidenceSummary": "The Python FAQ identifies Python as a programming language."
+  },
+  {
+    "subject": "Java",
+    "property": "is a",
+    "value": "programming language",
+    "exclusive": false,
+    "source": "https://docs.oracle.com/javase/tutorial/java/concepts/",
+    "evidenceSummary": "Oracle documents the Java programming language and its object-oriented concepts."
+  },
+  {
+    "subject": "TCP",
+    "property": "is a",
+    "value": "transport protocol",
+    "exclusive": false,
+    "source": "https://www.rfc-editor.org/rfc/rfc9293.html",
+    "evidenceSummary": "RFC 9293 describes TCP as a transport-layer protocol in the Internet protocol stack."
+  },
+  {
+    "subject": "UDP",
+    "property": "is a",
+    "value": "transport protocol",
+    "exclusive": false,
+    "source": "https://www.rfc-editor.org/rfc/rfc768",
+    "evidenceSummary": "RFC 768 defines UDP for datagram communication between application programs using IP as the underlying protocol."
+  },
+  {
+    "subject": "HTTP",
+    "property": "is a",
+    "value": "application layer protocol",
+    "exclusive": false,
+    "source": "https://www.rfc-editor.org/rfc/rfc9110.html#section-1.1",
+    "evidenceSummary": "RFC 9110 defines HTTP as an application-level protocol."
+  }
+]

@@ -4,6 +4,8 @@ import java.util.List;
 
 import com.example.hallucinationdetector.claim.ClaimExtractor;
 import com.example.hallucinationdetector.llm.LLMClient;
+import com.example.hallucinationdetector.llm.AnswerPrompt;
+import com.example.hallucinationdetector.factcheck.HybridVerificationService;
 import com.example.hallucinationdetector.model.AppUser;
 import com.example.hallucinationdetector.repository.AppUserRepository;
 import com.example.hallucinationdetector.service.TestModeService;
@@ -34,6 +36,7 @@ public class QuestionController {
     private final AppUserRepository userRepository;
     private final VerificationHistoryService historyService;
     private final TestModeService testModeService;
+    private final HybridVerificationService hybrid;
 
     public QuestionController(
             LLMClient llm,
@@ -41,7 +44,8 @@ public class QuestionController {
             ClaimVerifier verifier,
             AppUserRepository userRepository,
             VerificationHistoryService historyService,
-            TestModeService testModeService) {
+            TestModeService testModeService,
+            HybridVerificationService hybrid) {
 
         this.llm = llm;
         this.extractor = extractor;
@@ -49,6 +53,7 @@ public class QuestionController {
         this.userRepository = userRepository;
         this.historyService = historyService;
         this.testModeService = testModeService;
+        this.hybrid = hybrid;
     }
 
     @GetMapping("/")
@@ -96,6 +101,16 @@ public class QuestionController {
                 .orElseThrow(() ->
                         new AccessDeniedException("User not found"));
 
+        if (!offline && hybrid.isEnabled()) {
+            try {
+                var result = hybrid.answer(question);
+                model.addAttribute("modeNotice", "Hybrid verification uses saved reference facts, then Wikipedia when needed. Claims outside supported fact types remain unresolved.");
+                return displayAndSave(question, result.answer(), result.claims(), user, model);
+            } catch (IllegalArgumentException ex) {
+                return showError(model, ex.getMessage());
+            }
+        }
+
         String answer;
         List<VerifiedClaim> claims;
 
@@ -107,18 +122,12 @@ public class QuestionController {
 
                 return showError(model,
                         "This question is not available in offline mode. "
-                        + "Try: What is Java? or What is an IPv4 address?");
+                        + "Available questions: " + String.join("; ", testModeService.getExampleQuestions()));
             }
 
         } else {
 
-            answer = llm.askLLM("""
-                Answer in one to five short, standalone factual sentences.
-                Put one claim in each sentence. Name the subject explicitly.
-                Use plain text without headings, lists, examples, or code blocks.
-
-                Question: %s
-                """.formatted(question));
+            answer = llm.askLLM(AnswerPrompt.forQuestion(question));
 
             if (isInvalidAnswer(answer)) {
 
@@ -130,7 +139,7 @@ public class QuestionController {
                     return showError(model,
                             "Gemini is currently unavailable. "
                             + "Try an offline demonstration question: "
-                            + "What is Java? or What is an IPv4 address?");
+                            + String.join("; ", testModeService.getExampleQuestions()));
                 }
 
                 answer = fallbackAnswer;
@@ -201,13 +210,19 @@ public class QuestionController {
             }
         }
 
+        model.addAttribute("testMode", offline);
+        return displayAndSave(question, answer, claims, user, model);
+    }
+
+    /** All modes use the same output and persistence path. */
+    private String displayAndSave(String question, String answer, List<VerifiedClaim> claims,
+            AppUser user, Model model) {
         VerificationSummary summary =
                 VerificationSummary.from(claims);
 
         model.addAttribute("answer", answer);
         model.addAttribute("claims", claims);
         model.addAttribute("summary", summary);
-        model.addAttribute("testMode", offline);
 
         try {
 

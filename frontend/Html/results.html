@@ -507,7 +507,7 @@ h1 {
 
             <div class="coverage-header">
 
-                <span>Accuracy Score</span>
+                <span>Support Rate (Resolved Claims)</span>
 
                 <strong th:text="${summary.accuracyScore != null
                     ? #numbers.formatDecimal(summary.accuracyScore, 1, 1) + '%'
@@ -555,7 +555,7 @@ h1 {
             of contradicted claims among claims receiving
             a definitive verdict.
 
-            Accuracy measures the percentage of supported
+            Support rate measures the percentage of supported
             claims among claims receiving a definitive verdict.
 
             Verification coverage measures the percentage
@@ -563,7 +563,7 @@ h1 {
             a definitive verdict.
 
             Unresolved claims are excluded from the
-            hallucination and accuracy scores.
+            hallucination and support rates.
 
         </p>
 

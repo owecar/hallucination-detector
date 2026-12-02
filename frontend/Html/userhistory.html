@@ -81,7 +81,7 @@
                             <h3>Verification Results</h3>
                             <div class="history-stats">
                                 <div><span>Hallucination score</span><strong th:text="${summary.hallucinationScore != null ? #numbers.formatDecimal(summary.hallucinationScore, 1, 1) + '%' : 'N/A'}">N/A</strong></div>
-                                <div><span>Accuracy score</span><strong th:text="${summary.accuracyScore != null ? #numbers.formatDecimal(summary.accuracyScore, 1, 1) + '%' : 'N/A'}">N/A</strong></div>
+                                <div><span>Support rate (resolved claims)</span><strong th:text="${summary.accuracyScore != null ? #numbers.formatDecimal(summary.accuracyScore, 1, 1) + '%' : 'N/A'}">N/A</strong></div>
                                 <div><span>Verification coverage</span><strong th:text="${summary.totalClaims > 0 ? #numbers.formatDecimal(summary.verificationCoverage, 1, 1) + '%' : 'N/A'}">N/A</strong></div>
                             </div>
                             <p class="history-counts" th:if="${summary.totalClaims > 0}">
@@ -90,7 +90,7 @@
                                 <span th:text="${summary.unresolved} + ' Unresolved'">0 Unresolved</span>
                             </p>
                             <p class="history-note" th:if="${summary.totalClaims == 0}">No saved claim verification details are available for this question.</p>
-                            <p class="history-note">Scores are calculated from verified claims; unresolved claims are excluded from hallucination and accuracy percentages.</p>
+                            <p class="history-note">Scores are calculated from verified claims; unresolved claims are excluded from hallucination and support percentages.</p>
                             <details th:if="${summary.totalClaims > 0}">
                                 <summary>View claim verification and sources</summary>
                                 <div class="history-claim" th:each="claim : ${claimDetails}">

@@ -44,7 +44,7 @@ class TestModeServiceTest {
         assertNotNull(service.generateAnswer(
                 "What is an IPv4 address?"));
 
-        assertEquals(2, service.getExampleQuestions().size());
+        assertEquals(5, service.getExampleQuestions().size());
     }
 
     @Test
@@ -76,6 +76,13 @@ class TestModeServiceTest {
     void ipv4QuestionProducesExpectedResults() {
 
         verifyExample("What is an IPv4 address?");
+    }
+
+    @Test
+    void allFiveQuestionsRunThroughExtractionVerificationAndScoring() {
+        for (String question : service.getExampleQuestions()) {
+            verifyExample(question);
+        }
     }
 
     private void verifyExample(String question) {

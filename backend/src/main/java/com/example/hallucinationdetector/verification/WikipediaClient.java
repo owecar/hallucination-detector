@@ -11,6 +11,8 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Locale;
 import java.util.Set;
 
@@ -56,21 +58,39 @@ public class WikipediaClient {
         }
     }
 
-    private final HttpClient http = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(10))
-            .build();
+    private final HttpClient http;
+    private record CachedPassages(long expiresAt, List<Passage> passages) { }
+    // Bounded, short-lived cache keyed by the actual search phrase, not by the claim.
+    private final Map<String, CachedPassages> cache = new LinkedHashMap<>(16, 0.75f, true) {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, CachedPassages> entry) {
+            return size() > 64;
+        }
+    };
+    private long rateLimitedUntil;
+
+    public WikipediaClient() {
+        this(HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build());
+    }
+
+    WikipediaClient(HttpClient http) {
+        this.http = http;
+    }
 
     private final ObjectMapper mapper = new ObjectMapper();
 
-    public List<Passage> search(String query) {
+    public synchronized List<Passage> search(String query) {
         List<Passage> passages = new ArrayList<>();
 
         if (query == null || query.isBlank()) {
             return passages;
         }
 
+        String searchQuery = simplifyQuery(query);
+        long now = System.currentTimeMillis();
+        CachedPassages cached = cache.get(searchQuery);
+        if (cached != null && now < cached.expiresAt()) return cached.passages();
+        if (now < rateLimitedUntil) return passages;
         try {
-            String searchQuery = simplifyQuery(query);
 
             String url = "https://en.wikipedia.org/w/api.php"
                     + "?action=query"
@@ -98,6 +118,16 @@ public class WikipediaClient {
                     HttpResponse.BodyHandlers.ofString());
 
             if (response.statusCode() != 200) {
+                if (response.statusCode() == 429) {
+                    // Do not keep issuing requests after a rate-limit response.
+                    long seconds = 60;
+                    try {
+                        seconds = Long.parseLong(response.headers().firstValue("Retry-After").orElse("60"));
+                    } catch (NumberFormatException ignored) {
+                        // HTTP-date Retry-After values use the conservative default here.
+                    }
+                    rateLimitedUntil = System.currentTimeMillis() + Math.max(60, Math.min(3600, seconds)) * 1000;
+                }
                 System.err.println(
                         "Wikipedia returned HTTP " + response.statusCode());
                 return passages;
@@ -132,6 +162,8 @@ public class WikipediaClient {
 
             passages.sort(
                     Comparator.comparingInt(Passage::getRank));
+            if (!passages.isEmpty()) cache.put(searchQuery,
+                    new CachedPassages(System.currentTimeMillis() + 300_000, List.copyOf(passages)));
 
         } catch (Exception e) {
             System.err.println(
@@ -144,7 +176,14 @@ public class WikipediaClient {
     private String simplifyQuery(String query) {
         String q = query.trim();
 
-        String lower = q.toLowerCase();
+        String lower = q.toLowerCase(Locale.ROOT);
+
+        if (lower.matches(".*\\bipv4\\b.*")) return "IPv4";
+        if (lower.matches(".*\\bipv6\\b.*")) return lower.contains("address") ? "IPv6 address" : "IPv6";
+        if (lower.contains("binary search") && !lower.contains("tree")) return "Binary search";
+        if (lower.matches(".*\\bstack\\b.*") && !lower.contains("protocol") && !lower.contains("software stack"))
+            return "Stack (abstract data type)";
+        if (lower.matches(".*\\bqueue\\b.*") && !lower.contains("priority")) return "Queue (abstract data type)";
 
         if (lower.contains("tcp") ||
                 lower.contains("transmission control protocol")) {

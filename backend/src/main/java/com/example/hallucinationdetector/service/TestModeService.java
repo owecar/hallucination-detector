@@ -45,6 +45,22 @@ public class TestModeService {
             List.of(
                 "An IPv4 address contains 32 bits."
             )
+        ),
+        "how does a stack work",
+        new DemoCase(
+            "A stack follows LIFO. A stack removes the oldest item. A stack stores unlimited items.",
+            List.of("A stack removes the most recently added item.")
+        ),
+        "how does a queue work",
+        new DemoCase(
+            "A queue follows FIFO. A queue removes the newest item. A queue always uses less memory than a stack.",
+            List.of("A queue removes the least recently added item.")
+        ),
+        "what does binary search require",
+        new DemoCase(
+            "Binary search requires a sorted list. Binary search does not require sorted input. "
+            + "Binary search is always faster than every other algorithm.",
+            List.of("Binary search requires a sorted array.")
         )
     );
 
@@ -68,7 +84,10 @@ public class TestModeService {
 
         return List.of(
             "What is Java?",
-            "What is an IPv4 address?"
+            "What is an IPv4 address?",
+            "How does a stack work?",
+            "How does a queue work?",
+            "What does binary search require?"
         );
     }
 
@@ -112,8 +131,8 @@ public class TestModeService {
             };
 
             String explanation =
-                    "Offline test mode: evaluated using local "
-                    + "reference evidence and word overlap. "
+                    "Offline test mode: compared the subject, property, value, and negation. "
+                    + result.explanation + " "
                     + "Matching evidence: " + result.bestSource;
 
             results.add(new VerifiedClaim(
@@ -121,7 +140,7 @@ public class TestModeService {
                     verdict,
                     null,
                     explanation,
-                    0.0
+                    result.score
             ));
         }
 
